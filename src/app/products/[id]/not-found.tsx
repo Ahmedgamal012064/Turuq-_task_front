@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-/** 404 page for missing products. */
 export default function NotFound() {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-20 text-center">
@@ -8,7 +7,7 @@ export default function NotFound() {
         Product not found
       </h1>
       <p className="mt-2 text-zinc-500 dark:text-zinc-400">
-        The product you are looking for does not exist.
+        This product does not exist.
       </p>
       <Link
         href="/products"

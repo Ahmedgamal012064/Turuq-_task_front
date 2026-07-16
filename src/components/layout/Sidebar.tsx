@@ -25,7 +25,6 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Settings", href: "#", icon: Settings, disabled: true },
 ];
 
-/** Persistent side navigation for moving between app sections. */
 export function Sidebar() {
   const pathname = usePathname();
 
@@ -56,11 +55,9 @@ export function Sidebar() {
               <span
                 key={label}
                 className="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-zinc-400 dark:text-zinc-600"
-                title="Coming soon"
               >
                 <Icon className="h-4 w-4" aria-hidden />
                 {label}
-                <span className="ml-auto text-xs">Soon</span>
               </span>
             );
           }

@@ -6,7 +6,6 @@ interface ProductDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-/** Product detail page with read-only summary and editable form. */
 export default async function ProductDetailPage({
   params,
 }: ProductDetailPageProps) {

@@ -10,7 +10,6 @@ interface ProductDetailClientProps {
   initialProduct: Product;
 }
 
-/** Client wrapper for product detail display and inline editing form. */
 export function ProductDetailClient({ initialProduct }: ProductDetailClientProps) {
   const [product, setProduct] = useState(initialProduct);
   const [isPending, startTransition] = useTransition();
@@ -31,9 +30,9 @@ export function ProductDetailClient({ initialProduct }: ProductDetailClientProps
       try {
         const updated = await updateProduct(product.id, updatedFields);
         setProduct(updated);
-        setMessage("Product updated successfully.");
+        setMessage("Saved.");
       } catch {
-        setMessage("Failed to update product. Please try again.");
+        setMessage("Something went wrong.");
       }
     });
   }
@@ -45,10 +44,9 @@ export function ProductDetailClient({ initialProduct }: ProductDetailClientProps
         className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
-        Back to products
+        Back
       </Link>
 
-      {/* Product details — updates immediately after form submit */}
       <section className="mb-10 rounded-xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
         <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
           Product Details
@@ -89,10 +87,9 @@ export function ProductDetailClient({ initialProduct }: ProductDetailClientProps
         </dl>
       </section>
 
-      {/* Edit form */}
       <section className="rounded-xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
         <h2 className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
-          Edit Product
+          Edit
         </h2>
         <form
           key={`${product.id}-${product.productName}-${product.productVariant}-${product.productPrice}`}
@@ -155,12 +152,12 @@ export function ProductDetailClient({ initialProduct }: ProductDetailClientProps
             className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
             {isPending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-            Save Changes
+            Save
           </button>
           {message && (
             <p
               className={`text-sm ${
-                message.includes("success")
+                message === "Saved."
                   ? "text-green-600 dark:text-green-400"
                   : "text-red-600 dark:text-red-400"
               }`}

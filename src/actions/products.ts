@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { API_BASE_URL } from "@/lib/constants";
 import type { Product, ProductFormData } from "@/lib/types";
 
-/** Fetch all warehouse products from the mock API. */
 export async function getProducts(): Promise<Product[]> {
   const response = await fetch(API_BASE_URL, {
     next: { revalidate: 60 },
@@ -17,7 +16,6 @@ export async function getProducts(): Promise<Product[]> {
   return response.json();
 }
 
-/** Fetch a single product by ID. */
 export async function getProductById(id: string): Promise<Product | null> {
   const response = await fetch(`${API_BASE_URL}/${id}`, {
     next: { revalidate: 60 },
@@ -34,7 +32,6 @@ export async function getProductById(id: string): Promise<Product | null> {
   return response.json();
 }
 
-/** Update product details and refresh cached pages. */
 export async function updateProduct(
   id: number,
   data: ProductFormData,

@@ -8,16 +8,15 @@ import {
 import { InfoCard } from "@/components/ui/InfoCard";
 import { PROFILE } from "@/lib/constants";
 
-/** Home page with moderator profile cards. */
 export default function HomePage() {
   return (
     <div className="px-6 py-10">
       <header className="mb-10">
         <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-          Welcome, {PROFILE.name.split(" ")[0]}
+          Hi, {PROFILE.name.split(" ")[0]}
         </h1>
         <p className="mt-2 text-zinc-500 dark:text-zinc-400">
-          Your profile overview for the warehouse moderation system.
+          Profile details
         </p>
       </header>
 

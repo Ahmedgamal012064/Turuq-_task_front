@@ -6,7 +6,6 @@ interface ProductCardProps {
   product: Product;
 }
 
-/** Clickable card linking to a product's detail page. */
 export function ProductCard({ product }: ProductCardProps) {
   return (
     <Link

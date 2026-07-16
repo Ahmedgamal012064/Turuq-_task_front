@@ -3,14 +3,13 @@ import { Package } from "lucide-react";
 import { getProducts } from "@/actions/products";
 import { ProductCard } from "@/components/products/ProductCard";
 
-/** Async server component that loads and renders the product grid. */
 async function ProductList() {
   const products = await getProducts();
 
   if (products.length === 0) {
     return (
       <p className="text-center text-zinc-500 dark:text-zinc-400">
-        No products found in the warehouse.
+        No products found.
       </p>
     );
   }
@@ -37,7 +36,6 @@ function ProductListSkeleton() {
   );
 }
 
-/** Products listing page — fetches data via server action. */
 export default function ProductsPage() {
   return (
     <div className="px-6 py-10">
@@ -50,7 +48,7 @@ export default function ProductsPage() {
             Products
           </h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            All items currently in the warehouse
+            Warehouse inventory
           </p>
         </div>
       </header>

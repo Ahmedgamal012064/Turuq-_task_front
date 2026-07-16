@@ -6,7 +6,6 @@ interface InfoCardProps {
   icon: LucideIcon;
 }
 
-/** Reusable card for displaying a single profile detail on the home page. */
 export function InfoCard({ label, value, icon: Icon }: InfoCardProps) {
   return (
     <article className="group rounded-xl border border-zinc-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">

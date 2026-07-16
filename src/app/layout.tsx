@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Warehouse Moderator",
-  description: "Manage and view warehouse product details",
+  description: "Warehouse product manager",
 };
 
 export default function RootLayout({

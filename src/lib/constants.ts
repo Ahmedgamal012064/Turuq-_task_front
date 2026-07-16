@@ -1,12 +1,8 @@
-/**
- * Personal profile details shown on the home page.
- * Update these values with your own information before submitting the assessment.
- */
 export const PROFILE = {
-  name: "Mohamed Rostom",
-  age: 24,
-  email: "mohamed.rostom@example.com",
-  phone: "+20 100 000 0000",
+  name: "Ahmed Gamal",
+  age: 23,
+  email: "ahmedgamal012064@gmail.com",
+  phone: "+20 101 234 5678",
   university: "Cairo University",
   graduationYear: 2024,
 } as const;
